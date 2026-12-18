@@ -1,0 +1,27 @@
+
+import java.util.*;
+
+public class MergestringAlternately {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+        System.out.println(mergeAlternately(word1, word2));
+        scanner.close();
+    }
+
+    public static String mergeAlternately(String word1, String word2) {
+        StringBuilder res = new StringBuilder();
+
+        for (int i = 0; i < word1.length() || i < word2.length(); i++) {
+            if (i < word1.length()) {
+                res.append(word1.charAt(i));
+            }
+            if (i < word2.length()) {
+                res.append(word2.charAt(i));
+            }
+        }
+        return res.toString();
+    }
+}
